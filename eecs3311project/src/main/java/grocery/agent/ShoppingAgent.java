@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import grocery.adapter.CachedWebStoreAdapter;
+import io.opentelemetry.context.Context;
 import grocery.model.ShoppingItem;
 import grocery.model.ShoppingPlan;
 import grocery.model.UserPreferences;
@@ -392,7 +393,7 @@ public class ShoppingAgent {
                             extractor,
                             reporter
                         ),
-                        executor
+                        Context.current().wrap(executor)
                     )
                 );
             }
