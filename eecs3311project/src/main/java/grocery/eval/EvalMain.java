@@ -3,8 +3,11 @@ package grocery.eval;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.function.Supplier;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import grocery.agent.GrocerySession;
@@ -16,11 +19,17 @@ public final class EvalMain {
     public static void main() {
         PrintWriter out = new PrintWriter(System.out, true, StandardCharsets.UTF_8);
         System.setOut(System.err);
-        ObjectMapper mapper = new ObjectMapper();
+        int status = run(new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)),
+            out, System.err, GrocerySession::new);
+        if (status != 0) {
+            System.exit(status);
+        }
+    }
 
-        try (BufferedReader in = new BufferedReader(
-                new InputStreamReader(System.in, StandardCharsets.UTF_8));
-             GrocerySession session = new GrocerySession()) {
+    static int run(BufferedReader reader, PrintWriter out, PrintStream diagnostics,
+                   Supplier<GrocerySession> sessions) {
+        ObjectMapper mapper = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+        try (BufferedReader in = reader; GrocerySession session = sessions.get()) {
             String line;
             while ((line = in.readLine()) != null) {
                 JsonNode request = mapper.readTree(line);
@@ -47,9 +56,10 @@ public final class EvalMain {
                 }
             }
         } catch (Exception error) {
-            System.err.println("Grocery evaluation failed (" + error.getClass().getSimpleName() + ").");
-            System.exit(1);
+            diagnostics.println("Grocery evaluation failed (" + error.getClass().getSimpleName() + ").");
+            return 1;
         }
+        return 0;
     }
 
     private static String requireText(JsonNode request, String field) {

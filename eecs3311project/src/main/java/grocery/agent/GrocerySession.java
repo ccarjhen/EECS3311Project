@@ -15,26 +15,37 @@ import grocery.service.WebProductSearchService;
 
 /** In-memory application state for one KUMA Case. */
 public final class GrocerySession implements AutoCloseable {
-    private final ClaudeClient claude;
+    @FunctionalInterface
+    interface Planner {
+        WebPlanResult plan(ShoppingRequest request) throws Exception;
+    }
+
+    private final Planner planner;
+    private final Runnable closePlanner;
     private final UserPreferences preferences = new UserPreferences();
-    private final ShoppingAgent agent;
-    private final WebProductSearchService search;
-    private final WebListingExtractor extractor;
 
     private double budget = 50;
     private WebPlanResult latestPlan;
     private String previousGoal = "";
 
     public GrocerySession() {
-        claude = new ClaudeClient();
-        agent = new ShoppingAgent(claude, new ProductSearchService(List.of()), new PromotionService());
-        search = new WebProductSearchService(claude);
-        extractor = new WebListingExtractor(claude);
+        ClaudeClient claude = new ClaudeClient();
+        ShoppingAgent agent = new ShoppingAgent(claude, new ProductSearchService(List.of()), new PromotionService());
+        WebProductSearchService search = new WebProductSearchService(claude);
+        WebListingExtractor extractor = new WebListingExtractor(claude);
+        planner = request -> agent.createWebPlan(request, search, extractor, true, false, LocalDate.now(),
+            progress -> System.err.println("[GROCERY] " + progress));
+        closePlanner = claude::close;
+    }
+
+    GrocerySession(Planner planner) {
+        this.planner = planner;
+        closePlanner = () -> {};
     }
 
     @Override
     public void close() {
-        claude.close();
+        closePlanner.run();
     }
 
     public String answer(String input) throws Exception {
@@ -71,9 +82,7 @@ public final class GrocerySession implements AutoCloseable {
             Current shopper goal: %s
             """.formatted(preferences.getPreferredStores(), previousGoal, previousItems(), goal);
 
-        WebPlanResult result = agent.createWebPlan(new ShoppingRequest(context, budget),
-            search, extractor, true, false, LocalDate.now(),
-            progress -> System.err.println("[GROCERY] " + progress));
+        WebPlanResult result = planner.plan(new ShoppingRequest(context, budget));
         latestPlan = result;
         previousGoal = goal.substring(0, Math.min(1000, goal.length()));
         return formatPlan(result);
