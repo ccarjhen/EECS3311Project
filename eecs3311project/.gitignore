@@ -1,3 +1,13 @@
+# KUMA generated files and local evidence
+course-demo/my-agent.jar
+course-demo/java-example/target/
+course-demo/.venv/
+course-demo/results/
+course-demo/catalog.json
+
+# Python cache
+__pycache__/
+*.pyc
 
 # Maven generated files
 target/
