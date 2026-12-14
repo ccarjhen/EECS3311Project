@@ -29,9 +29,13 @@ public final class EvalMain {
     static int run(BufferedReader reader, PrintWriter out, PrintStream diagnostics,
                    Supplier<GrocerySession> sessions) {
         ObjectMapper mapper = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+        String phase = "session initialization";
+        int inputNumber = 0;
         try (BufferedReader in = reader; GrocerySession session = sessions.get()) {
             String line;
             while ((line = in.readLine()) != null) {
+                inputNumber++;
+                phase = "request validation";
                 JsonNode request = mapper.readTree(line);
                 String id = requireText(request, "id");
                 String input = requireText(request, "input");
@@ -42,11 +46,13 @@ public final class EvalMain {
 
                 String answer;
                 boolean exported;
+                phase = "answer generation / telemetry";
                 try (EvalTrace trace = EvalTrace.fromSettings(settings)) {
                     answer = trace.answer(session, input);
                     exported = trace.delivered();
                 }
 
+                phase = "response serialization";
                 out.println(mapper.writeValueAsString(mapper.createObjectNode()
                     .put("id", id)
                     .put("output", answer)
@@ -57,6 +63,15 @@ public final class EvalMain {
             }
         } catch (Exception error) {
             diagnostics.println("Grocery evaluation failed (" + error.getClass().getSimpleName() + ").");
+            // Do not log messages, input, IDs, headers, endpoints or local paths.
+            diagnostics.println("Stage: " + phase + "; input number: " + inputNumber + ".");
+            for (StackTraceElement frame : error.getStackTrace()) {
+                if (frame.getClassName().startsWith("grocery.")) {
+                    diagnostics.println("Application location: " + frame.getClassName() + "."
+                        + frame.getMethodName() + ":" + frame.getLineNumber());
+                    break;
+                }
+            }
             return 1;
         }
         return 0;

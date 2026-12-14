@@ -112,6 +112,9 @@ class EvalMainTest {
         assertEquals(1, fixture.requests.size());
         assertTrue(result.diagnostics().contains("Grocery evaluation failed (IllegalStateException)"));
         assertFalse(result.diagnostics().contains(SessionFixture.FAILURE_DETAIL));
+        assertTrue(result.diagnostics().contains("Stage: answer generation / telemetry; input number: 2."));
+        assertTrue(result.diagnostics().contains("Application location: grocery."));
+        assertFalse(result.diagnostics().contains("Bearer"));
         assertFalse(result.output().contains(SessionFixture.FAILURE_DETAIL));
     }
 
