@@ -1,10 +1,12 @@
-FROM eclipse-temurin:17-jre-jammy
+FROM eclipse-temurin:25-jre-jammy
 RUN apt-get update && apt-get install -y --no-install-recommends python3-venv \
     && rm -rf /var/lib/apt/lists/*
 RUN python3 -m venv /opt/runner
 ENV PATH="/opt/runner/bin:${PATH}"
 WORKDIR /lesson
-RUN python -m pip install --no-cache-dir "kuma-defuzex[otlp]==0.3.10"
+RUN --mount=type=secret,id=pip_ca \
+    if [ -f /run/secrets/pip_ca ]; then export PIP_CERT=/run/secrets/pip_ca; fi \
+    && python -m pip install --no-cache-dir "kuma-defuzex[otlp]==0.3.10"
 COPY evaluate.py preflight.py java_session.py local_model.py ./
 COPY requirement.md my-agent.jar /workspace/
 ENV OTEL_TRACES_EXPORTER=otlp OTEL_METRICS_EXPORTER=none OTEL_LOGS_EXPORTER=none

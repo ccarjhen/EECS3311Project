@@ -1,0 +1,799 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "Grocery plan (estimated CAD prices):\n1 x Spaghetti: No Name Spaghetti at No Frills Canada, CAD 2.00 each\n1 x Pasta sauce: Tomato Basil Pasta Sauce, Canadian Pasta Sauce at Walmart Canada, CAD 2.47 each\n1 x Ground beef: Lean Ground Beef, 450 g at Walmart Canada, CAD 8.92 each\n1 x Garlic: Organic Garlic at Walmart Canada, CAD 3.47 each\n1 x Parmesan cheese: Tre Stelle 100% Parmesan 31% M.F. Cheese Grated at Real Canadian Superstore, CAD 4.49 each\n1 x Olive oil: Gallo Extra Virgin Olive Oil 1L at Walmart Canada, CAD 9.96 each\nEstimated total: CAD 31.31. Plan budget: CAD 50.00.\nWarning: Web-listed prices are estimates. Retailer prices and availability may differ.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "partial",
+      "reasons": [
+        "trace_attribute_not_allowlisted",
+        "trace_tool_content_not_recorded"
+      ]
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [
+    "trace_evidence:trace_attribute_not_allowlisted",
+    "trace_evidence:trace_tool_content_not_recorded"
+  ],
+  "dropped_count": 22,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_6405041dad7042e49ddbbca7cf3e51e4",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "f2540b59c4619b5b",
+          "parent_span_id": null,
+          "name": "grocery.input",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213371474185046,
+          "end_time_unix_nano": 1797213415438435900,
+          "duration_nano": 43964250854,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "39d0d524a41a0811",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213371474504088,
+          "end_time_unix_nano": 1797213373549253505,
+          "duration_nano": 2074749417,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 521,
+            "gen_ai.usage.output_tokens": 436
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "72a8a42fb6b58519",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213373550958214,
+          "end_time_unix_nano": 1797213382422093801,
+          "duration_nano": 8871135587,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 14230,
+            "gen_ai.usage.output_tokens": 1757
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "2135b4831424beec",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213373550958714,
+          "end_time_unix_nano": 1797213385960051970,
+          "duration_nano": 12409093256,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 32822,
+            "gen_ai.usage.output_tokens": 2509
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "8e25e9f14683b778",
+          "parent_span_id": "72a8a42fb6b58519",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213382421984718,
+          "end_time_unix_nano": 1797213382422001010,
+          "duration_nano": 16292,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "1ba333412da21e29",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213382422680260,
+          "end_time_unix_nano": 1797213385835843678,
+          "duration_nano": 3413163418,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 1385,
+            "gen_ai.usage.output_tokens": 814
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "b7d2c2f05496888a",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213385837692220,
+          "end_time_unix_nano": 1797213395793781932,
+          "duration_nano": 9956089712,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 21256,
+            "gen_ai.usage.output_tokens": 2170
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "53be171859497aed",
+          "parent_span_id": "2135b4831424beec",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213385959990053,
+          "end_time_unix_nano": 1797213385959996303,
+          "duration_nano": 6250,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "8766f5d1a41f10b2",
+          "parent_span_id": "2135b4831424beec",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213385960035553,
+          "end_time_unix_nano": 1797213385960039803,
+          "duration_nano": 4250,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "991c98fa1f3393ff",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213385960251136,
+          "end_time_unix_nano": 1797213390029620597,
+          "duration_nano": 4069369461,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 1833,
+            "gen_ai.usage.output_tokens": 827
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "16f30a146c4d9b35",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213390031374347,
+          "end_time_unix_nano": 1797213398133752725,
+          "duration_nano": 8102378378,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 13497,
+            "gen_ai.usage.output_tokens": 1562
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "3a1f12a22e682376",
+          "parent_span_id": "b7d2c2f05496888a",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213395793655599,
+          "end_time_unix_nano": 1797213395793674641,
+          "duration_nano": 19042,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "ee38d93d0c14ac9a",
+          "parent_span_id": "b7d2c2f05496888a",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213395793756432,
+          "end_time_unix_nano": 1797213395793761016,
+          "duration_nano": 4584,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "0e1f6a82fb567752",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213395794341391,
+          "end_time_unix_nano": 1797213399562596934,
+          "duration_nano": 3768255543,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 1722,
+            "gen_ai.usage.output_tokens": 849
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "4ae5efd7464e6e58",
+          "parent_span_id": "16f30a146c4d9b35",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213398133698975,
+          "end_time_unix_nano": 1797213398133707059,
+          "duration_nano": 8084,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "5c277f8a60107587",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213398133973017,
+          "end_time_unix_nano": 1797213400442820935,
+          "duration_nano": 2308847918,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 1120,
+            "gen_ai.usage.output_tokens": 510
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "6287ac40fd668b2e",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213399564480768,
+          "end_time_unix_nano": 1797213410752640606,
+          "duration_nano": 11188159838,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 32966,
+            "gen_ai.usage.output_tokens": 2229
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "98db08b3f425f2d9",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213400444550726,
+          "end_time_unix_nano": 1797213409291949480,
+          "duration_nano": 8847398754,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 13932,
+            "gen_ai.usage.output_tokens": 1770
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "ea23260f600f5ead",
+          "parent_span_id": "98db08b3f425f2d9",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213409291867272,
+          "end_time_unix_nano": 1797213409291882064,
+          "duration_nano": 14792,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "6cd102b2f7fc2517",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213409292294939,
+          "end_time_unix_nano": 1797213415435068942,
+          "duration_nano": 6142774003,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 1436,
+            "gen_ai.usage.output_tokens": 1503
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "18c83098da0fb20b",
+          "parent_span_id": "6287ac40fd668b2e",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213410752520356,
+          "end_time_unix_nano": 1797213410752537273,
+          "duration_nano": 16917,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "c65289b8466ac744",
+          "parent_span_id": "6287ac40fd668b2e",
+          "name": "observe web_search result",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797213410752617648,
+          "end_time_unix_nano": 1797213410752621481,
+          "duration_nano": 3833,
+          "tool_content_status": {
+            "arguments": "not_recorded",
+            "result": "not_recorded"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "web_search"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "6b8b0f74bb75d9a247ceca3896500609",
+          "span_id": "8c2e2f636465255d",
+          "parent_span_id": "f2540b59c4619b5b",
+          "name": "chat claude-haiku-5-5",
+          "kind": "client",
+          "status": "unset",
+          "start_time_unix_nano": 1797213410753032940,
+          "end_time_unix_nano": 1797213413482435941,
+          "duration_nano": 2729403001,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-haiku-5-5",
+            "gen_ai.usage.input_tokens": 1807,
+            "gen_ai.usage.output_tokens": 609
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 22,
+      "truncated": false,
+      "reasons": [
+        "trace_attribute_not_allowlisted",
+        "trace_tool_content_not_recorded"
+      ]
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 23,
+      "retained_spans": 23,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 22,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_6405041dad7042e49ddbbca7cf3e51e4",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-d51dc11a003cab9f337f3d2f0629547a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "a03e6a62246e805a8b958c041de32871eff1af282b1c44eb5e0113b33b788746",
+          "size_bytes": 15903,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "7d7d8f3fc24de1f6009dcfe07c85db3ab092aaa7e4f1f819cba2e7b09fb1072f"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

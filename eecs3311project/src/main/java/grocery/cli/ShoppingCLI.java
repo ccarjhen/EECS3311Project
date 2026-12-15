@@ -75,6 +75,10 @@ public class ShoppingCLI {
     private boolean membership;
 
     public static void main(String[] args) {
+    if (args.length == 1 && "--eval-session".equals(args[0])) {
+        grocery.eval.EvalMain.main();
+        return;
+    }
     ShoppingCLI cli = new ShoppingCLI();
 
     if (args.length == 0) {
