@@ -1,0 +1,121 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Grocery plan (estimated CAD prices):\n1 x Spaghetti: No Name Spaghetti at No Frills, CAD 2.00 each\n1 x Pasta Sauce: Pasta Sauce, Thick & Zesty Garlic & Herb at No Frills, CAD 2.49 each\n1 x Ground Beef: Extra Lean Ground Beef, 454 g at Walmart Canada, CAD 8.98 each\n1 x Garlic: Garlic (5 units per package) at Metro, CAD 1.99 each\n1 x Parmesan Cheese: Kraft Grated Parmesan Cheese at Real Canadian Superstore, CAD 7.99 each\n1 x Bread: No Name Original Bread at No Frills Canada, CAD 1.99 each\n1 x Salad Mix: Green Blend Salad Mix at Walmart Canada, CAD 2.97 each\nEstimated total: CAD 28.41. Plan budget: CAD 40.00.\nUnresolved items: [Onion]\nWarning: Onion: no suitable priced listings found\nWarning: Web-listed prices are estimates. Retailer prices and availability may differ.\nOutstanding requirements: [RequestedItem[name=Onion, category=Produce, quantity=1]]",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_5eb7c77f2d6944689134295cbaadd439",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "f8307b666a11bdf20887187862100d3c",
+          "span_id": "30d5bc3cbc70e197",
+          "parent_span_id": null,
+          "name": "grocery.input",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797212578749007796,
+          "end_time_unix_nano": 1797212578749432921,
+          "duration_nano": 425125,
+          "attributes": {},
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "grocery.kuma",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_5eb7c77f2d6944689134295cbaadd439",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-4e7aa78f9021688f1c600005613b61b7",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "2ef04e8c4319623548156f5b8c649ec23fd6d4c91e552f8383ec8c637e075602",
+          "size_bytes": 708,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "4d6983257fe83eebe2e8d86361c9bcec47f66820f39d5ca4e5e77048c7d61a75"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24894 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< grocery:eecs3311project >-----------------------
+[INFO] Building eecs3311project 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ eecs3311project ---
+[INFO] Deleting /Users/cjcenteno/Desktop/EECS3311ProjectClone copy/EECS3311Project/EECS3311-stage3/eecs3311project/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eecs3311project ---
+[INFO] Copying 10 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ eecs3311project ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 55 source files with javac [debug release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eecs3311project ---
+[INFO] skip non existing resourceDirectory /Users/cjcenteno/Desktop/EECS3311ProjectClone copy/EECS3311Project/EECS3311-stage3/eecs3311project/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ eecs3311project ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ eecs3311project ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running grocery.PriceComparisonServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in grocery.PriceComparisonServiceTest
+[INFO] Running grocery.OneStorePartialOptimizationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in grocery.OneStorePartialOptimizationTest
+[INFO] Running grocery.AppTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in grocery.AppTest
+[INFO] Running grocery.ProductSearchHistoryRepositoryTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in grocery.ProductSearchHistoryRepositoryTest
+[INFO] Running grocery.ChecklistCommandTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in grocery.ChecklistCommandTest
+[INFO] Running grocery.agent.GrocerySessionImprovementsTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in grocery.agent.GrocerySessionImprovementsTest
+[INFO] Running grocery.agent.GrocerySessionTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in grocery.agent.GrocerySessionTest
+[INFO] Running grocery.ChecklistRepositoryTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in grocery.ChecklistRepositoryTest
+[INFO] Running grocery.CachedWebStoreAdapterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in grocery.CachedWebStoreAdapterTest
+[INFO] Running grocery.ShoppingPlanOptimizationTest
+[PLAN] Fewest Stores: complete plan.
+[PLAN] Fewest Stores: complete plan.
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in grocery.ShoppingPlanOptimizationTest
+[INFO] Running grocery.eval.EvalMainTest
+Dec 14, 2026 10:03:20 P.M. io.opentelemetry.sdk.common.internal.ThrottlingLogger doLog
+WARNING: Failed to export 1 spans. Server responded with HTTP status code 400. Error message: Response body has 0 length, HTTP status message: Bad Request
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in grocery.eval.EvalMainTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 119, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.288 s
+[INFO] Finished at: 2026-12-14T22:03:20-05:00
+[INFO] ------------------------------------------------------------------------
