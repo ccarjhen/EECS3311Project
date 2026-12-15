@@ -262,7 +262,21 @@ The application depends on available online listings and AI-assisted extraction.
 - JUnit 5
 - Ikonli
 
-## 11. Stage 3 Submission: Architecture and KUMA Integration
+## 11. Application Screenshots
+
+The following documentation demonstrates the graphical user interface and implemented features of the AI Grocery Companion Agent:
+
+- Main application views
+- Shopping plan generation and optimization
+- Product search and price comparison
+- Checklist management
+- User preference management
+
+The screenshot index contains 41 screenshots organized by feature, with unique identifiers and corresponding descriptions.
+
+[View Application Screenshot Documentation](Screenshots/README.md)
+
+## 12. Stage 3 Submission: Architecture and KUMA Integration
 
 Sections 1–10 retain the Stage 1 and Stage 2 application documentation. Stage 3 adds a headless evaluation interface to the same grocery-planning implementation.
 
@@ -484,3 +498,4 @@ Final audit on **2026-12-14**:
 Before final delivery, ensure the submitted archive or repository includes the report and complete evidence bundle, use the README path mapping when reviewing the PDF, and decide whether to update the PDF's historical path/profile references. If a runnable Docker artifact is required, rebuild it with the restored grocery profile and current JAR. Check the course submission portal/rubric for required naming, repository access, archive format and deadlines; the bundled KUMA guide does not establish those administrative requirements.
 
 No Java source, requirement profile or evaluation evidence was changed during this documentation audit. No live preflight, paid API call, official KUMA evaluation, commit or push was performed.
+
